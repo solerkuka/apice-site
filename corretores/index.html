@@ -269,7 +269,7 @@ else{
   SB.rpc('painel_corretores',{p_chave:KEY}).then(function(r){
     if(r.error){erro('Não foi possível carregar os imóveis.<br>Tente de novo em instantes.');return}
     if(r.data===null){erro('Link inválido.<br>Peça o link atualizado do painel para a equipe da Ápice.');return}
-    DATA=(r.data||[]).sort(ordem);
+    DATA=(r.data||[]).filter(function(i){return i.status!=='oculto'}).sort(ordem);
     cidades();rota();
     if(!DATA.length)erro('Nenhum imóvel cadastrado ainda.');
   });
