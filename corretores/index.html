@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ápice Imóveis · Corretores</title>
+<meta name="theme-color" content="#1c1c1c">
+<link rel="icon" href="/assets/icone-192.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:#1c1c1c;color:#d9d6cf;font-family:"Helvetica Neue",Arial,sans-serif;min-height:100vh}
+button{font-family:inherit;border-radius:0;cursor:pointer}
+.ap{max-width:1100px;margin:0 auto;padding:20px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #3a3a3a;margin-bottom:14px}
+.top img{height:30px;width:auto;display:block}
+.cnt{color:#a8a59e;font-size:13px;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.fil{display:flex;gap:8px;flex:1;min-width:0}
+.fil button{background:transparent;border:1px solid #5a5a56;color:#d9d6cf;font-size:13px;padding:7px 14px;white-space:nowrap}
+.fil button.on{background:#ecebe7;color:#1c1c1c;border-color:#ecebe7}
+.cwrap{position:relative;flex:none;margin-left:auto}
+.cbtn{background:transparent;border:1px solid #ecebe7;color:#ecebe7;font-size:13px;padding:7px 12px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.cbtn.has{background:#ecebe7;color:#1c1c1c}
+.cbtn span{max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.cbtn:after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px)}
+.menu{position:absolute;right:0;top:calc(100% + 4px);background:#2b2b2b;border:1px solid #5a5a56;min-width:200px;z-index:5;display:none}
+.menu button{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #3a3a3a;color:#d9d6cf;font-size:14px;padding:12px 14px}
+.menu button:last-child{border-bottom:0}
+.menu button.on{background:#ecebe7;color:#1c1c1c}
+.menu button.sem{color:#ff8a80}
+.menu button.sem.on{color:#b3261e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{display:block;cursor:pointer;text-decoration:none;color:inherit}
+.ph{position:relative;height:170px;background:#3a3a3a;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .sf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8a8a8a;font-size:12px}
+.cod{position:absolute;left:0;top:0;background:#1c1c1c;color:#ecebe7;font-size:12px;padding:5px 10px}
+.sel{position:absolute;right:0;top:0;background:#b3261e;color:#fff;font-size:12px;padding:5px 10px}
+.ocu{position:absolute;left:0;bottom:0;background:#1c1c1c;color:#a8a59e;font-size:11px;padding:3px 8px}
+.inf{background:#ecebe7;padding:12px 14px;color:#1c1c1c}
+.city{font-size:15px;font-weight:500}
+.city.f{color:#b3261e}
+.tipo{font-size:12px;color:#5a5a56;margin:2px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.row b{display:block;font-weight:400;font-size:11px;color:#77756f}
+.row span{font-size:13px;font-weight:500}
+.row span.f{color:#b3261e}
+.row span.n{color:#8a8a8a;font-weight:400}
+.btn{margin-top:10px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #cfcdc6;padding-top:8px;font-size:12px}
+.msg{padding:40px 10px;text-align:center;color:#a8a59e;font-size:14px;line-height:1.6}
+/* página do imóvel */
+.vol{background:transparent;border:1px solid #5a5a56;color:#d9d6cf;font-size:13px;padding:7px 14px;margin-bottom:14px}
+.dt{background:#ecebe7;color:#1c1c1c;padding:16px 18px;margin-bottom:16px}
+.dt h1{font-size:19px;font-weight:500;margin-bottom:2px}
+.dt .sub{font-size:13px;color:#5a5a56;margin-bottom:14px}
+.dt .row{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.dt .row span{font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts button{background:#1c1c1c;color:#ecebe7;border:1px solid #1c1c1c;font-size:13px;padding:10px 16px}
+.acts button.s{background:transparent;color:#1c1c1c}
+.st{font-size:12px;color:#a8a59e;margin:18px 0 8px;letter-spacing:.08em;text-transform:uppercase}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.gal .it{position:relative;background:#2b2b2b}
+.gal img,.gal video{width:100%;height:150px;object-fit:cover;display:block;background:#2b2b2b}
+.gal .it a.dl{position:absolute;right:0;bottom:0;background:#1c1c1c;color:#ecebe7;font-size:11px;padding:4px 8px;text-decoration:none}
+.gal .tg{position:absolute;left:0;top:0;background:#1c1c1c;color:#a8a59e;font-size:11px;padding:3px 8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#ecebe7;color:#1c1c1c;font-size:13px;padding:10px 16px;display:none;z-index:20}
+@media (max-width:640px){
+ .ap{padding:12px}
+ .top img{height:24px}
+ .bar{gap:6px}
+ .fil{gap:5px}
+ .fil button{flex:1 1 auto;padding:7px 3px;font-size:12px;text-align:center;min-width:0}
+ .cbtn{padding:7px 8px;font-size:12px}
+ .cbtn span{max-width:80px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .ph{height:105px}
+ .cod,.sel{font-size:11px;padding:4px 7px}
+ .inf{padding:9px 10px}
+ .city{font-size:13px}
+ .tipo{font-size:11px;margin-bottom:6px}
+ .grid .row{grid-template-columns:1fr;gap:4px}
+ .grid .row>div:nth-child(n+3){display:none}
+ .grid .row span{font-size:12px}
+ .btn{font-size:11px;margin-top:8px}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gal img,.gal video{height:120px}
+ .dt{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="ap" id="app">
+  <div class="top"><img src="/assets/logo.svg" alt="Ápice Imóveis"><div class="cnt" id="cnt"></div></div>
+  <div id="lista">
+    <div class="bar">
+      <div class="fil" id="fil">
+        <button class="on" data-t="all">Todos</button><button data-t="L">Lotes</button><button data-t="C">Casas</button><button data-t="A">Apartamentos</button>
+      </div>
+      <div class="cwrap" id="cwrap">
+        <button class="cbtn" id="cb"><span id="cl">Cidade</span></button>
+        <div class="menu" id="menu"></div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="msg" id="msg">Carregando imóveis…</div>
+  </div>
+  <div id="det" style="display:none"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/supabase.js"></script>
+<script src="/config.js"></script>
+<script>
+(function(){
+var C=window.APICE_CONFIG||{};
+var KEY=new URLSearchParams(location.search).get('k')||'';
+var SB=(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY&&window.supabase)?window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false}}):null;
+var DATA=[],T='all',S=[];
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pos(v){v=Number(v);return v>0?v:0}
+function grupo(i){
+  var c=(i.codigo||'').replace(/^X/i,'').charAt(0).toUpperCase();
+  if(c==='L')return 'L'; if(c==='A')return 'A'; if(c==='C'||c==='I')return 'C';
+  var t=(i.tipo||'').toLowerCase();
+  if(/lote|terreno|sítio|sitio|área|area/.test(t))return 'L';
+  if(/apart|cobertura/.test(t))return 'A';
+  return 'C';
+}
+function semQuartos(i){return /pavilh|prédio|predio|comercial|sala/.test((i.tipo||'').toLowerCase())}
+function faltas(i){
+  var g=grupo(i),f=[];
+  if(!(i.cidade||'').trim())f.push('cidade');
+  if(!pos(i.preco))f.push('preco');
+  if(!pos(i.area))f.push('area');
+  if(g!=='L'&&!semQuartos(i)&&!pos(i.quartos))f.push('quartos');
+  return f;
+}
+function money(v){return 'R$ '+Number(v).toLocaleString('pt-BR')}
+function areaTxt(a){a=Number(a);if(a>=10000)return (a/10000).toLocaleString('pt-BR',{maximumFractionDigits:2})+' ha';return a.toLocaleString('pt-BR',{maximumFractionDigits:2})+' m²'}
+function val(i,k,fa){
+  var m=fa.indexOf(k)>-1;
+  if(k==='preco')return m?'<span class="f">falta preencher</span>':'<span>'+money(i.preco)+'</span>';
+  if(k==='area')return m?'<span class="f">falta preencher</span>':'<span>'+areaTxt(i.area)+'</span>';
+  if(k==='quartos')return m?'<span class="f">falta preencher</span>':'<span>'+esc(i.quartos)+'</span>';
+  if(k==='vagas')return pos(i.vagas)?'<span>'+esc(i.vagas)+'</span>':'<span class="n">—</span>';
+  if(k==='suites')return pos(i.suites)?'<span>'+esc(i.suites)+'</span>':'<span class="n">—</span>';
+  if(k==='bairro')return (i.bairro||'').trim()?'<span>'+esc(i.bairro)+'</span>':'<span class="n">—</span>';
+  if(k==='cidade')return m?'<span class="f">falta preencher</span>':'<span>'+esc(i.cidade)+'</span>';
+  return '';
+}
+var ROT={preco:'Valor',area:'Área',quartos:'Quartos',vagas:'Vagas',suites:'Suítes',bairro:'Bairro',cidade:'Cidade'};
+function campos(i){var g=grupo(i);if(g==='L')return ['preco','area','bairro','cidade'];if(semQuartos(i))return ['preco','area','bairro','vagas'];return ['preco','area','quartos','vagas'];}
+function U(m){
+  if(!m)return '';
+  var u=m.url||'';
+  if(!u&&m.path&&SB)u=SB.storage.from('captacao').getPublicUrl(m.path).data.publicUrl;
+  if(u&&!/^(https?:|\/)/.test(u))u='/'+u;
+  return u;
+}
+function capa(i){return U(i.capa)||(i.foto_site?(/^(https?:|\/)/.test(i.foto_site)?i.foto_site:'/'+i.foto_site):'')}
+function ordem(a,b){
+  var xa=/^X/i.test(a.codigo||'')?1:0,xb=/^X/i.test(b.codigo||'')?1:0;
+  if(xa!==xb)return xa-xb;
+  var ca=(a.codigo||'').replace(/^X/i,''),cb=(b.codigo||'').replace(/^X/i,'');
+  if(!ca&&cb)return 1; if(ca&&!cb)return -1;
+  var la=ca.charAt(0),lb=cb.charAt(0);
+  if(la!==lb)return la<lb?-1:1;
+  return (parseInt(ca.slice(1),10)||0)-(parseInt(cb.slice(1),10)||0);
+}
+function cidades(){
+  var set={},sem=false;
+  DATA.forEach(function(i){var c=(i.cidade||'').trim();if(c)set[c]=1;else sem=true});
+  var l=Object.keys(set).sort(function(a,b){return a.localeCompare(b,'pt-BR')});
+  var h=l.map(function(c){return '<button data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+  if(sem)h+='<button class="sem" data-c="__sem">Sem cidade</button>';
+  $('menu').innerHTML=h;
+  $('menu').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    var c=b.getAttribute('data-c'),k=S.indexOf(c);
+    if(k>-1)S.splice(k,1);else S.push(c);
+    $('menu').style.display='none';desenha();
+  })});
+}
+function passa(i){
+  if(T!=='all'&&grupo(i)!==T)return false;
+  if(S.length){var c=(i.cidade||'').trim()||'__sem';if(S.indexOf(c)<0)return false}
+  return true;
+}
+function cardHtml(i){
+  var fa=faltas(i),cp=capa(i),ks=campos(i);
+  var cid=(i.cidade||'').trim();
+  return '<a class="card" href="#/c/'+esc(i.id)+'">'
+   +'<div class="ph">'+(cp?'<img loading="lazy" src="'+esc(cp)+'" alt="">':'<div class="sf">sem foto</div>')
+   +'<div class="cod">'+esc(i.codigo||'—')+'</div>'
+   +(fa.length?'<div class="sel">'+(fa.length===1?'falta 1':'faltam '+fa.length)+'</div>':'')
+   +(i.status==='oculto'?'<div class="ocu">oculto no site</div>':'')
+   +'</div><div class="inf">'
+   +'<p class="city'+(cid?'':' f')+'">'+(cid?esc(cid):'Falta a cidade')+'</p>'
+   +'<p class="tipo">'+esc([i.tipo,(i.bairro||'').trim()].filter(Boolean).join(' · '))+'</p>'
+   +'<div class="row">'+ks.filter(function(k){return k!=='cidade'}).slice(0,4).map(function(k){return '<div><b>'+ROT[k]+'</b>'+val(i,k,fa)+'</div>'}).join('')+'</div>'
+   +'<div class="btn"><span>Ver fotos e vídeos</span><span>→</span></div></div></a>';
+}
+function desenha(){
+  var l=DATA.filter(passa);
+  $('grid').innerHTML=l.map(cardHtml).join('');
+  $('cnt').textContent=l.length+(l.length===1?' imóvel':' imóveis');
+  $('cl').textContent=S.length===0?'Cidade':(S.length===1?(S[0]==='__sem'?'Sem cidade':S[0]):S.length+' cidades');
+  $('cb').classList.toggle('has',S.length>0);
+  $('menu').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',S.indexOf(b.getAttribute('data-c'))>-1)});
+  $('msg').style.display=l.length?'none':'block';
+  if(!l.length)$('msg').textContent='Nenhum imóvel com esses filtros.';
+}
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2200)}
+function copia(txt){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('Link copiado')},function(){window.prompt('Copie o link:',txt)})}
+  else window.prompt('Copie o link:',txt);
+}
+function dl(u,nome){
+  if(/supabase\.co\/storage/.test(u))return u+(u.indexOf('?')>-1?'&':'?')+'download='+encodeURIComponent(nome||'');
+  return u;
+}
+function detalhe(id){
+  var i=DATA.filter(function(x){return x.id===id})[0];
+  if(!i){location.hash='';return}
+  var fa=faltas(i),cid=(i.cidade||'').trim();
+  var ks=campos(i).concat(grupo(i)==='L'?[]:['suites']);
+  var link=location.origin+'/#/i/'+i.token;
+  var h='<button class="vol" id="vol">← Voltar</button><div class="dt">'
+   +'<h1>'+esc(i.codigo||'')+' · '+esc(i.titulo||i.tipo||'')+'</h1>'
+   +'<p class="sub">'+esc([i.tipo,(i.bairro||'').trim(),cid].filter(Boolean).join(' · '))+(cid?'':' · <span style="color:#b3261e">falta a cidade</span>')+(i.status==='oculto'?' · oculto no site':'')+'</p>'
+   +'<div class="row">'+ks.map(function(k){return '<div><b>'+ROT[k]+'</b>'+val(i,k,fa)+'</div>'}).join('')+'</div>'
+   +(fa.length?'<p class="sub" style="margin:14px 0 0;color:#b3261e">Falta preencher: '+fa.map(function(k){return ROT[k].toLowerCase()}).join(', ')+'. Quem cadastra completa no sistema.</p>':'')
+   +(i.token?'<div class="acts"><button id="cp">Copiar link para o cliente</button><button class="s" id="wa">Enviar por WhatsApp</button></div>':'')
+   +'</div><div id="gal"><div class="msg">Carregando fotos e vídeos…</div></div>';
+  $('det').innerHTML=h;
+  $('lista').style.display='none';$('det').style.display='block';
+  $('cnt').textContent='';window.scrollTo(0,0);
+  $('vol').onclick=function(){if(history.length>1)history.back();else location.hash=''};
+  if($('cp'))$('cp').onclick=function(){copia(link)};
+  if($('wa'))$('wa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent('Olá! Veja as fotos e informações do imóvel: '+link),'_blank')};
+  SB.rpc('painel_midias',{p_chave:KEY,p_imovel:id}).then(function(r){
+    var g=$('gal');if(!g)return;
+    var l=(r&&r.data)||[];
+    if(!l.length){g.innerHTML='<div class="msg">Este imóvel ainda não tem fotos ou vídeos cadastrados.</div>';return}
+    var fo=l.filter(function(m){return m.tipo==='foto'}),vi=l.filter(function(m){return m.tipo==='video'}),o='';
+    if(fo.length){o+='<div class="st">Fotos · '+fo.length+'</div><div class="gal">'+fo.map(function(m,n){var u=U(m);return u?'<div class="it"><a href="'+esc(u)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(u)+'" alt=""></a>'+(m.estado==='tratada'?'<span class="tg">tratada</span>':'')+'<a class="dl" href="'+esc(dl(u,(i.codigo||'foto')+'-'+(n+1)))+'" download>Baixar</a></div>':''}).join('')+'</div>'}
+    if(vi.length){o+='<div class="st">Vídeos · '+vi.length+'</div><div class="gal">'+vi.map(function(m,n){var u=U(m);return u?'<div class="it"><video controls preload="none" playsinline src="'+esc(u)+'"></video><a class="dl" href="'+esc(dl(u,(i.codigo||'video')+'-'+(n+1)))+'" download>Baixar</a></div>':''}).join('')+'</div>'}
+    g.innerHTML=o;
+  });
+}
+function rota(){
+  var m=/^#\/c\/(.+)$/.exec(location.hash);
+  if(m&&DATA.length){detalhe(decodeURIComponent(m[1]))}
+  else{$('det').style.display='none';$('det').innerHTML='';$('lista').style.display='block';if(DATA.length)desenha()}
+}
+document.querySelectorAll('#fil button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#fil button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');T=b.getAttribute('data-t');desenha();
+})});
+$('cb').addEventListener('click',function(e){e.stopPropagation();var m=$('menu');m.style.display=(m.style.display==='block')?'none':'block'});
+document.addEventListener('click',function(e){if(!$('cwrap').contains(e.target))$('menu').style.display='none'});
+window.addEventListener('hashchange',rota);
+function erro(t){$('msg').style.display='block';$('msg').innerHTML=t;$('cnt').textContent=''}
+if(!SB){erro('Não foi possível conectar. Tente de novo em instantes.')}
+else if(!KEY){erro('Link incompleto.<br>Peça o link do painel para a equipe da Ápice.')}
+else{
+  SB.rpc('painel_corretores',{p_chave:KEY}).then(function(r){
+    if(r.error){erro('Não foi possível carregar os imóveis.<br>Tente de novo em instantes.');return}
+    if(r.data===null){erro('Link inválido.<br>Peça o link atualizado do painel para a equipe da Ápice.');return}
+    DATA=(r.data||[]).sort(ordem);
+    cidades();rota();
+    if(!DATA.length)erro('Nenhum imóvel cadastrado ainda.');
+  });
+}
+})();
+</script>
+</body>
+</html>
